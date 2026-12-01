@@ -1,0 +1,28 @@
+---
+/**
+ * Single engineering project page. Owner: TBD (docs/ROLES.md)
+ * Markdown body follows the standard format in src/content/projects/_template.md.
+ */
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Section from '@/components/ui/Section.astro';
+import { getProjects } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.summary}>
+  <PageHeader title={entry.data.title} intro={entry.data.summary} />
+  <Section>
+    <article class="prose-site max-w-3xl">
+      <Content />
+    </article>
+  </Section>
+</BaseLayout>

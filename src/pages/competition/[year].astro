@@ -1,0 +1,25 @@
+---
+/** Single competition season page. Owner: TBD (docs/ROLES.md) */
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Section from '@/components/ui/Section.astro';
+import { getSeasons } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const seasons = await getSeasons();
+  return seasons.map((entry) => ({ params: { year: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={`${entry.data.year} Season`} description={entry.data.summary}>
+  <PageHeader title={`${entry.data.year} Season`} intro={entry.data.summary} />
+  <Section>
+    <article class="prose-site max-w-3xl">
+      <Content />
+    </article>
+  </Section>
+</BaseLayout>

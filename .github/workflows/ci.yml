@@ -1,0 +1,19 @@
+# Runs on every pull request: formatting, type/content checks, and a full build.
+# Make this a required check on main (Settings → Branches → branch protection).
+name: CI
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run build

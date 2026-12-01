@@ -1,0 +1,33 @@
+---
+/** NEWS: placeholder. Design NOT decided yet. Events & accomplishments feed (src/content/news). Owner: TBD (docs/ROLES.md) */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Section from '@/components/ui/Section.astro';
+import Placeholder from '@/components/ui/Placeholder.astro';
+import { getNews } from '@/lib/content';
+import { url } from '@/lib/url';
+
+const posts = await getNews();
+---
+
+<BaseLayout title="News">
+  <PageHeader title="News" />
+  <Section>
+    {posts.length ? (
+      <ul class="space-y-4">
+        {posts.map((p) => (
+          <li>
+            <time datetime={p.data.date.toISOString()}>
+              {p.data.date.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}
+            </time>
+            <a href={url(`/news/${p.id}`)} class="block text-xl underline">
+              {p.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <Placeholder>No posts yet: add one in src/content/news</Placeholder>
+    )}
+  </Section>
+</BaseLayout>

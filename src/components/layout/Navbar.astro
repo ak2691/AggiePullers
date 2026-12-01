@@ -1,0 +1,62 @@
+---
+/**
+ * Site navigation. Works (links, mobile menu, keyboard) but is intentionally unstyled
+ * until the team decides on a design. Menu items come from src/data/site.ts.
+ */
+import { nav, site } from '@/data/site';
+import { url } from '@/lib/url';
+
+const current = Astro.url.pathname.replace(/\/$/, '');
+const isActive = (href: string) => current.endsWith(href);
+---
+
+<header class="border-b">
+  <nav
+    class="container-site flex min-h-16 flex-wrap items-center justify-between"
+    aria-label="Main"
+  >
+    <a href={url('/')} class="font-bold">
+      {site.name}
+    </a>
+
+    <button
+      type="button"
+      class="md:hidden"
+      aria-controls="site-menu"
+      aria-expanded="false"
+      data-nav-toggle
+    >
+      Menu
+    </button>
+
+    <ul id="site-menu" class="hidden w-full gap-6 md:flex md:w-auto" data-nav-menu>
+      {nav.map((item) => (
+        <li>
+          <a
+            href={url(item.href)}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class="aria-[current=page]:underline"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+      {site.donateUrl && (
+        <li>
+          <a href={site.donateUrl}>Donate</a>
+        </li>
+      )}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-nav-menu]');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    menu?.classList.toggle('hidden', open);
+    menu?.classList.toggle('flex', !open);
+  });
+</script>

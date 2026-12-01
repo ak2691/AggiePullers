@@ -1,0 +1,54 @@
+# Rules for AI assistants (Codex, Claude, etc.)
+
+This file is read automatically by Codex. Claude Code reads it through `CLAUDE.md`. Every human on the team should know these rules too.
+
+## Project
+
+Website for the **Aggie Pullers**, Texas A&M's ASABE International Quarter Scale tractor team. Astro 7, TypeScript, Tailwind CSS v4, deployed to GitHub Pages by GitHub Actions on every push to `main`.
+
+Project context: `docs/project-brief.md` (goals, brand, references, open questions). Who owns what: `docs/ROLES.md`.
+
+## Current status
+
+- **The visual design is NOT decided.** Pages are intentionally plain placeholders.
+- Do not introduce fonts, a theme, or a design system unless the user explicitly says the team has decided it.
+- The only decided styling is the brand colors in `src/styles/global.css`.
+
+## Hard rules
+
+1. **Never invent facts.** No made-up sponsors, sponsor tiers, members, officers, competition results, specs, stats, quotes, dates or contact info. Use `<Placeholder>` from `@/components/ui/Placeholder.astro` for anything not provided by the user.
+2. **Stay in scope.** Only edit the files the user asked about, plus new files you create for that task. Before editing any **shared file**, stop and ask:
+   - `src/styles/global.css`, `src/layouts/*`, `src/components/layout/*`, `src/components/ui/*`
+   - `src/content.config.ts`, `src/lib/*`, `src/data/site.ts`
+   - `astro.config.mjs`, `package.json`, `package-lock.json`, `tsconfig.json`
+   - anything in `.github/`
+3. **No new dependencies** (`npm install <pkg>`) without the user's explicit OK.
+4. **Links and assets:** every internal link and every `/public` asset path must go through `url()` from `@/lib/url`. The site is served under a base path on GitHub Pages, so a bare `href="/join"` breaks in production.
+5. **Colors:** use the Tailwind token names (`bg-maroon`, `text-ink`, `bg-stone`, `text-steel`). Never hard-code hex values or arbitrary colors like `bg-[#500000]`.
+6. **Content goes in content files, not page code.** News, projects and seasons go in `src/content/<type>/` (copy the `_template.md`). Sponsors go in `src/data/sponsors.json`, people in `src/data/team.json`, site links in `src/data/site.ts`.
+7. **Accessibility:** meaningful `alt` text on images, semantic HTML (`<nav>`, `<main>`, headings in order), keyboard-usable controls, visible focus.
+8. **Git safety:** never push to `main`, never force-push, never run `git reset --hard` or delete branches. Work on a feature branch; the human opens the PR.
+9. **Verify before finishing.** Run `npm run build` (includes type and content checks) and `npm run format`, and fix any errors. Then tell the user exactly what to check in the browser.
+
+## How to work
+
+- For anything beyond a small edit, **propose a plan first** (which files, why) and wait for approval.
+- Explain changes in plain language. Several team members are new to web development.
+- Prefer small, focused changes over large rewrites.
+
+## Commands
+
+`npm run dev` (local preview, http://localhost:4321) · `npm run build` · `npm run format` · `npm run preview`. Requires Node ≥ 22.23 (`.nvmrc` says 24).
+
+## Key paths
+
+| What                            | Where                                  |
+| ------------------------------- | -------------------------------------- |
+| Pages (file = URL)              | `src/pages/`                           |
+| Layout (head, nav, footer)      | `src/layouts/BaseLayout.astro`         |
+| Reusable components             | `src/components/{layout,ui,sections}/` |
+| Markdown content + templates    | `src/content/{news,projects,seasons}/` |
+| Content schemas                 | `src/content.config.ts`                |
+| Site links, nav, sponsors, team | `src/data/`                            |
+| Brand colors                    | `src/styles/global.css`                |
+| Images                          | `public/images/<subject>/`             |

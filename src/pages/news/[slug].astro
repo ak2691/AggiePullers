@@ -1,0 +1,25 @@
+---
+/** Single news post. Owner: TBD (docs/ROLES.md) */
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Section from '@/components/ui/Section.astro';
+import { getNews } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getNews();
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.summary} image={entry.data.cover?.src}>
+  <PageHeader title={entry.data.title} intro={entry.data.summary} />
+  <Section>
+    <article class="prose-site max-w-3xl">
+      <Content />
+    </article>
+  </Section>
+</BaseLayout>

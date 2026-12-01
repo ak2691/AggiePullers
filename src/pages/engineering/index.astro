@@ -1,0 +1,34 @@
+---
+/**
+ * ENGINEERING: placeholder. Design NOT decided yet. Owner: TBD (docs/ROLES.md)
+ * Lists subsystem/project pages from src/content/projects. Idea: Drillbotics-style status panel.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Section from '@/components/ui/Section.astro';
+import Placeholder from '@/components/ui/Placeholder.astro';
+import { getProjects } from '@/lib/content';
+import { url } from '@/lib/url';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Engineering">
+  <PageHeader title="Engineering" />
+  <Section>
+    {projects.length ? (
+      <ul class="space-y-2">
+        {projects.map((p) => (
+          <li>
+            <a href={url(`/engineering/${p.id}`)} class="underline">
+              {p.data.title}
+            </a>{' '}
+            <span>({p.data.subsystem})</span>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <Placeholder>No projects yet: add one in src/content/projects</Placeholder>
+    )}
+  </Section>
+</BaseLayout>

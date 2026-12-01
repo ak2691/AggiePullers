@@ -1,0 +1,22 @@
+---
+/** Site footer. Intentionally plain until the design is decided. Links come from src/data/site.ts. */
+import { site, socials } from '@/data/site';
+
+const activeSocials = socials.filter((s) => s.href);
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-12 border-t py-8 text-sm">
+  <div class="container-site space-y-2">
+    <p>{site.fullName}</p>
+    {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+    {activeSocials.map((s) => (
+      <a href={s.href} class="block" rel="noopener">
+        {s.label}
+      </a>
+    ))}
+    <p>
+      © {year} {site.fullName}
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,18 @@
+---
+/**
+ * A page section with consistent width and spacing. Intentionally plain; style it once the
+ * team agrees on a design.
+ *   <Section>...</Section>
+ */
+interface Props {
+  id?: string;
+  class?: string;
+}
+const { id, class: className } = Astro.props;
+---
+
+<section id={id} class:list={['py-12', className]}>
+  <div class="container-site space-y-6">
+    <slot />
+  </div>
+</section>

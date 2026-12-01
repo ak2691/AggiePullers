@@ -1,0 +1,36 @@
+---
+/**
+ * COMPETITION: placeholder. Design NOT decided yet. Owner: TBD (docs/ROLES.md)
+ * Planned: ASABE IQS overview, current season, archive by year (src/content/seasons).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Section from '@/components/ui/Section.astro';
+import Placeholder from '@/components/ui/Placeholder.astro';
+import { getSeasons } from '@/lib/content';
+import { url } from '@/lib/url';
+
+const seasons = await getSeasons();
+---
+
+<BaseLayout title="Competition">
+  <PageHeader title="Competition" />
+  <Section>
+    <Placeholder>Competition overview: what IQS is and how it's judged</Placeholder>
+  </Section>
+  <Section>
+    {seasons.length ? (
+      <ul class="space-y-2">
+        {seasons.map((s) => (
+          <li>
+            <a href={url(`/competition/${s.id}`)} class="underline">
+              {s.data.year}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <Placeholder>No seasons yet: add one in src/content/seasons</Placeholder>
+    )}
+  </Section>
+</BaseLayout>

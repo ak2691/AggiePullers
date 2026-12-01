@@ -1,0 +1,47 @@
+/*
+ * Global styles + design tokens.
+ *
+ * Only the colors below are decided: they come from the team's brand sheet.
+ * Fonts, spacing, and the overall look are NOT decided yet. Add them here once the team agrees,
+ * so every page picks them up from one place.
+ *
+ * Tailwind turns each --color-* into utilities: bg-maroon, text-ink, border-stone, …
+ */
+@import 'tailwindcss';
+
+@theme {
+  /* Brand colors (from the brand sheet) */
+  --color-maroon: #500000;
+  --color-white: #ffffff;
+  --color-ink: #202020; /* "Dark Grey" */
+  --color-stone: #d6d3c4; /* brand sheet background */
+  --color-steel: #707070; /* secondary text */
+
+  /* Fonts: TODO, decide with the team (brand sheet fonts still need names) */
+}
+
+@layer components {
+  /* Shared page width so content lines up across pages. */
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-5;
+  }
+  /* Basic readable styling for Markdown pages (news, projects, seasons). */
+  .prose-site {
+    @apply space-y-4 leading-relaxed;
+  }
+  .prose-site h2 {
+    @apply mt-8 text-2xl font-bold;
+  }
+  .prose-site h3 {
+    @apply mt-6 text-xl font-bold;
+  }
+  .prose-site a {
+    @apply underline;
+  }
+  .prose-site ul {
+    @apply list-disc pl-6;
+  }
+  .prose-site ol {
+    @apply list-decimal pl-6;
+  }
+}

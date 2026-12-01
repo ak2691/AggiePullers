@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Section from '@/components/ui/Section.astro';
+import { url } from '@/lib/url';
+---
+
+<BaseLayout title="Page not found">
+  <PageHeader title="Page not found" />
+  <Section>
+    <a href={url('/')} class="underline">
+      Back home
+    </a>
+  </Section>
+</BaseLayout>
