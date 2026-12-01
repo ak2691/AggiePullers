@@ -2,12 +2,23 @@
 
 ## Workflow
 
-1. **Pick or get assigned an issue.** Every piece of work has one, and your page/area is in [docs/ROLES.md](docs/ROLES.md).
-2. **Branch from `main`:** `git switch -c <your-name>/<short-topic>`, e.g. `sam/join-page`.
-3. **Build in your area.** Stay inside your page file and any new components you create (`src/components/sections/<YourThing>.astro`). If you need to change a **shared** file, mention it in your PR. Shared files: `global.css`, `BaseLayout`, `Navbar`, `Footer`, `ui/*`, `content.config.ts`.
-4. **Before pushing:** `npm run format` and `npm run build` must pass.
-5. **Open a pull request** to `main`, fill in the template, and add desktop and mobile screenshots. CI must pass, and one reviewer approves.
-6. Merging to `main` deploys the live site, so only merge reviewed work.
+Anything on `main` goes live within a couple of minutes, so pick the right path:
+
+**Small, agreed-on changes: push straight to `main`.** Typos, a link, a content update the team already agreed on.
+
+1. `git pull` first.
+2. Run `npm run format` and `npm run build`; both must pass. Direct pushes skip CI, and a broken build blocks the next deploy.
+3. Commit and `git push`. Mention it in the team chat.
+
+**Everything else: use a pull request.** New sections, anything visual or layout-related, shared files, or anything you're unsure about.
+
+1. Pick or get assigned an issue. See [docs/ROLES.md](docs/ROLES.md) for the suggested split.
+2. Branch from `main`: `git switch -c <your-name>/<short-topic>`, e.g. `sam/join-page`.
+3. Stay in your area: your page file plus any new components (`src/components/sections/<YourThing>.astro`). If you change a **shared** file (`global.css`, `BaseLayout`, `Navbar`, `Footer`, `ui/*`, `content.config.ts`), say so in the PR.
+4. `npm run format` and `npm run build` must pass.
+5. Open a PR to `main` with desktop and mobile screenshots. CI must pass, and someone other than you approves before merging.
+
+**Never force-push (`git push --force`) to `main`.**
 
 ## Rules
 

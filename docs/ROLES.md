@@ -17,7 +17,7 @@ The one thing worth keeping: **have one go-to person for the shared design piece
 ## Phases
 
 0. **Decide the design together.** Fonts, light/dark, photo style, which references. Write the decisions into a "Design rules" section of `AGENTS.md`, so every AI session follows them.
-1. **Design first, content in parallel.** The design system and homepage get built and approved by the team. Meanwhile, others gather donation, sponsor and recruiting info, export photos from Adobe Express, and fill in content files (`draft: true`). Someone enables GitHub Pages and branch protection.
+1. **Design first, content in parallel.** The design system and homepage get built and approved by the team. Meanwhile, others gather donation, sponsor and recruiting info, export photos from Adobe Express, and fill in content files (`draft: true`). GitHub Pages is already live.
 2. **Build the remaining pages** using the shared components. Match the homepage's style.
 3. **Launch:** content pass, mobile and accessibility checks, custom domain.
 
@@ -26,7 +26,7 @@ The one thing worth keeping: **have one go-to person for the shared design piece
 - `AGENTS.md` is the contract. Both tools read it automatically. If an AI keeps doing something wrong, add a rule there (by PR).
 - Name your files in every prompt: _"Only edit `src/pages/join.astro` and new files in `src/components/sections/`. Use the components in `src/components/ui/`. Plan first."_
 - Use the homepage as the visual reference: _"Match the style of `src/pages/index.astro`."_
-- One branch per task (`name/topic`), small PRs, desktop and mobile screenshots in every PR.
+- Small, agreed-on fixes can go straight to `main` after `npm run build` passes. Anything bigger or visual: one branch per task (`name/topic`), a small PR, desktop and mobile screenshots. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Reviewing a PR (anyone)
 

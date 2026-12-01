@@ -14,6 +14,19 @@ Project context: `docs/project-brief.md` (goals, brand, references, open questio
 - Do not introduce fonts, a theme, or a design system unless the user explicitly says the team has decided it.
 - The only decided styling is the brand colors in `src/styles/global.css`.
 
+## Design guidance
+
+The design docs are **guidelines, not limits.** Creative ideas are welcome.
+
+- **Read the relevant docs before design work:** `docs/project-brief.md` (brand, imagery, references) and the "Design rules" here once the team adds them.
+- **Stay consistent with existing pages.** Before building something new, look at how other pages and `src/components/ui/` already handle it, and reuse or extend that rather than inventing a parallel style. The homepage is the visual reference once it's approved.
+- **Animations and interactions are encouraged** even if the docs don't mention them: scroll reveals, hover effects, transitions and the like. Keep them:
+  - **Purposeful:** they should support the content, not distract from it.
+  - **Accessible:** respect `prefers-reduced-motion` (Tailwind `motion-safe:` / `motion-reduce:`), and never hide content that only appears after an animation.
+  - **Lightweight:** CSS or a small `<script>` in the component. Ask before adding an animation library (hard rule 3).
+  - **Reusable:** if an effect could be used on other pages, put it in a shared component or utility and mention it, so the site doesn't end up with five different fade-ins.
+- If a creative choice clearly departs from the brief or other pages, propose it and explain why rather than silently changing direction.
+
 ## Hard rules
 
 1. **Never invent facts.** No made-up sponsors, sponsor tiers, members, officers, competition results, specs, stats, quotes, dates or contact info. Use `<Placeholder>` from `@/components/ui/Placeholder.astro` for anything not provided by the user.

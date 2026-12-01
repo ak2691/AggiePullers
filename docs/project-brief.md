@@ -114,6 +114,22 @@ Decided (2026-12-01): Support and Sponsors are **one Support page**: donate, spo
 - Custom domain bought by the agriculture department/team (TBD).
 - No database or login. Homepage first, approved, then the remaining pages.
 
+### Static site: no server, no database
+
+The site is plain HTML built from files in the repo. Git is effectively the database: edit a Markdown/JSON file, push, and the site rebuilds. This keeps hosting free and leaves nothing to maintain after members graduate.
+
+Dynamic-sounding features use third-party services, linked from `src/data/site.ts`:
+
+| Need                        | Approach                                                                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Donations                   | Link to a giving page (Texas A&M Foundation or the department's; ask the agriculture department). Never process payments on the site. |
+| Join / interest form        | Google Form or Microsoft Form, linked or embedded (`joinFormUrl`).                                                                    |
+| Contact / sponsor inquiries | `mailto:` a team email, or a form service like Formspree.                                                                             |
+| Stay updated                | Mailchimp / Buttondown / a signup form (`newsletterUrl`), plus social links.                                                          |
+| Videos, Instagram           | Embed YouTube or Instagram posts directly.                                                                                            |
+
+A server or database would only be needed for member logins, on-site payments, or user-generated content. None of these are goals; if one comes up, prefer a third-party service. **Later option:** if non-technical officers need to post news without Git, add a Git-based CMS (Decap CMS, Pages CMS) after launch. It's still no server.
+
 ## 7. Hard rules
 
 - **Never invent** sponsors, tiers, members, results, specs or history. Use clearly labeled placeholders.
