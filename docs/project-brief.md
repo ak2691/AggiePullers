@@ -75,20 +75,20 @@ TAMU's own guidance (marcomm.tamu.edu brand colors): maroon and white about 60â€
 
 > **Status: NOT DECIDED.** These are references and one possible direction, to discuss with the team. The site currently has no design applied on purpose.
 
-1. **tamudrillbotics.com: team favorite.**
+1. **[TAMU Drillbotics](https://www.tamudrillbotics.com/) (see also [/sponsors](https://www.tamudrillbotics.com/sponsors)): team favorite.**
    - Blueprint grid, crosshair marks, monospace labels (`TIER Â· 01 / 04`), numbered sections.
    - Subsystem status panel.
    - Tiered sponsors page.
    - Maroon used as a sparing accent.
-2. **tamusae.org: second favorite.**
+2. **[TAMU SAE](https://www.tamusae.org/): second favorite.**
    - Full-screen action-photo hero with very large type.
    - Photo-forward sections.
    - Maroon nav. Avoid its rounded-card grids.
-3. **uconnformulasae.com/about.html: also liked.**
+3. **[UConn Formula SAE](https://uconnformulasae.com/about.html): also liked.**
    - Utility strip above the nav (socials + Donate).
    - Separate history and results pages.
-4. **marcomm.tamu.edu/creative-platform/visual-style/:** TAMU's official colors, fonts and photo rules. Use it for proportions and consistency, but the brand sheet says not to copy TAMU.
-5. Brand sheet references: engineering.tamu.edu/mechanical, subaru.com/motorsports.
+4. **[TAMU Visual Style](https://marcomm.tamu.edu/creative-platform/visual-style/) (team-recommended):** TAMU's official colors, fonts and photo rules. Use it for proportions and consistency, but the brand sheet says not to copy TAMU.
+5. Brand sheet references: [TAMU Mechanical Engineering](https://engineering.tamu.edu/mechanical/index.html), [Subaru Motorsports](https://www.subaru.com/motorsports.html).
 
 **One possible direction (proposal only):** a Drillbotics-style technical system (grid, mono labels, numbered sections) on maroon, white, `#202020` and stone, broken up by full-bleed, bright, high-contrast action photos (TAMU SAE / Subaru Motorsports energy). It should feel gritty and hard-working, not polished corporate.
 
