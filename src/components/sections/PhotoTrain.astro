@@ -1,0 +1,179 @@
+---
+/**
+ * Three tractors take turns towing photos across the page. Pass exactly three sets.
+ * Photos can be any shape: they all get the same height.
+ * With reduced motion on, the photos show as a plain grid instead.
+ */
+import Tractor from './Tractor.astro';
+import { url } from '@/lib/url';
+
+interface Props {
+  title: string;
+  sets: { src: string; alt: string; width: number; height: number }[][];
+}
+const { title, sets } = Astro.props;
+---
+
+<section class="overflow-hidden bg-stone pt-14" data-train>
+  <div class="container-site flex flex-wrap items-center justify-between gap-4">
+    <h2 class="font-display text-4xl uppercase md:text-5xl">{title}</h2>
+    <button
+      type="button"
+      class="border border-ink px-4 py-2 text-sm hover:bg-ink hover:text-white motion-reduce:hidden"
+      data-train-toggle
+    >
+      Pause
+    </button>
+  </div>
+
+  <div class="track">
+    {sets.map((photos, i) => (
+      <div class="train" style={`--delay: ${i * 10}s`}>
+        {photos.map(({ src, ...photo }) => (
+          <>
+            <img src={url(src)} {...photo} class="photo" />
+            <span class="hitch" />
+          </>
+        ))}
+        <Tractor />
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .track {
+    position: relative;
+    height: 16rem;
+    margin-top: 1.5rem;
+    border-bottom: 10px solid var(--color-ink);
+  }
+  .train {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: flex;
+    align-items: flex-end;
+    animation: drive 30s var(--delay) infinite backwards;
+  }
+  .photo {
+    width: auto;
+    max-width: none;
+    height: 14rem;
+    margin-bottom: 0.75rem;
+  }
+  .hitch {
+    width: 1rem;
+    height: 5px;
+    flex: none;
+    margin-bottom: 2.75rem;
+    background: var(--color-ink);
+  }
+  .train :global(.wheel) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: roll 30s var(--delay) infinite backwards;
+  }
+  .paused .train,
+  .paused :global(.wheel) {
+    animation-play-state: paused;
+  }
+
+  /* Each train uses a third of the loop: drive in, stop, drive out. Then the next one goes. */
+  @keyframes drive {
+    0% {
+      transform: translateX(calc(-50vw - 100%));
+      animation-timing-function: ease-out;
+    }
+    9%,
+    25% {
+      transform: translateX(-50%);
+      animation-timing-function: ease-in;
+    }
+    33.3%,
+    100% {
+      transform: translateX(50vw);
+    }
+  }
+  @keyframes roll {
+    0% {
+      transform: rotate(0);
+      animation-timing-function: ease-out;
+    }
+    9%,
+    25% {
+      transform: rotate(900deg);
+      animation-timing-function: ease-in;
+    }
+    33.3%,
+    100% {
+      transform: rotate(1800deg);
+    }
+  }
+
+  /* A whole train doesn't fit on small screens, so it rolls past without stopping. */
+  @media (max-width: 76rem) {
+    .track {
+      height: 12rem;
+    }
+    .photo {
+      height: 10rem;
+    }
+    .train {
+      animation-name: drive-past;
+      animation-timing-function: linear;
+    }
+    .train :global(.wheel) {
+      animation-name: roll-past;
+      animation-timing-function: linear;
+    }
+  }
+  @keyframes drive-past {
+    0% {
+      transform: translateX(calc(-50vw - 100%));
+    }
+    33.3%,
+    100% {
+      transform: translateX(50vw);
+    }
+  }
+  @keyframes roll-past {
+    33.3%,
+    100% {
+      transform: rotate(1800deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      height: auto;
+      padding: 0 1.25rem 1.25rem;
+    }
+    .train {
+      position: static;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      animation: none;
+    }
+    .photo {
+      max-width: 100%;
+      margin: 0;
+      object-fit: cover;
+    }
+    .hitch,
+    .train > :global(svg) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-train]').forEach((section) => {
+    const button = section.querySelector('[data-train-toggle]');
+    button?.addEventListener('click', () => {
+      button.textContent = section.classList.toggle('paused') ? 'Play' : 'Pause';
+    });
+  });
+</script>

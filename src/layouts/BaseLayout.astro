@@ -31,6 +31,12 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&family=Permanent+Marker&display=swap"
+    />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
 
     <meta property="og:type" content="website" />
@@ -41,7 +47,7 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class="flex min-h-screen flex-col bg-white text-ink">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2"
@@ -53,5 +59,24 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
       <slot />
     </main>
     <Footer />
+
+    <script>
+      // Scroll effect: add `data-reveal` to any element to fade it in the first time it's scrolled to.
+      // The script does the hiding, so without it (or with reduced motion on) everything just shows.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const { isIntersecting, target } of entries) {
+            if (!isIntersecting) continue;
+            target.classList.remove('reveal-waiting');
+            observer.unobserve(target);
+          }
+        });
+        for (const el of document.querySelectorAll('[data-reveal]')) {
+          if (el.getBoundingClientRect().top < innerHeight) continue; // already on screen
+          el.classList.add('reveal-waiting');
+          observer.observe(el);
+        }
+      }
+    </script>
   </body>
 </html>

@@ -31,4 +31,4 @@ Anything on `main` goes live within a couple of minutes, so pick the right path:
 
 ## Design direction
 
-**Not decided yet.** The team will agree on fonts, layout and style before any page gets designed. Until then, keep pages plain and only use the brand colors in `src/styles/global.css`. References and options are in the [brief](docs/project-brief.md) §3–4.
+**Still a draft.** The homepage shows the current direction, and [design-direction.md](docs/design-direction.md) explains it. Match it on new pages, and use the fonts and colors in `src/styles/global.css`. References are in the [brief](docs/project-brief.md) §3–4.

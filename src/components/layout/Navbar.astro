@@ -1,7 +1,7 @@
 ---
 /**
- * Site navigation. Works (links, mobile menu, keyboard) but is intentionally unstyled
- * until the team decides on a design. Menu items come from src/data/site.ts.
+ * Site navigation with a mobile menu. Menu items come from src/data/site.ts.
+ * Donate goes to the Support page until site.donateUrl is set.
  */
 import { nav, site } from '@/data/site';
 import { url } from '@/lib/url';
@@ -10,12 +10,9 @@ const current = Astro.url.pathname.replace(/\/$/, '');
 const isActive = (href: string) => current.endsWith(href);
 ---
 
-<header class="border-b">
-  <nav
-    class="container-site flex min-h-16 flex-wrap items-center justify-between"
-    aria-label="Main"
-  >
-    <a href={url('/')} class="font-bold">
+<header class="bg-maroon text-white">
+  <nav class="container-site flex flex-wrap items-center justify-between py-3" aria-label="Main">
+    <a href={url('/')} class="font-display text-2xl uppercase">
       {site.name}
     </a>
 
@@ -29,23 +26,30 @@ const isActive = (href: string) => current.endsWith(href);
       Menu
     </button>
 
-    <ul id="site-menu" class="hidden w-full gap-6 md:flex md:w-auto" data-nav-menu>
+    <ul
+      id="site-menu"
+      class="hidden w-full flex-col gap-4 py-5 md:flex md:w-auto md:flex-row md:items-center md:gap-7 md:py-0"
+      data-nav-menu
+    >
       {nav.map((item) => (
         <li>
           <a
             href={url(item.href)}
             aria-current={isActive(item.href) ? 'page' : undefined}
-            class="aria-[current=page]:underline"
+            class="underline-offset-4 hover:underline aria-[current=page]:underline"
           >
             {item.label}
           </a>
         </li>
       ))}
-      {site.donateUrl && (
-        <li>
-          <a href={site.donateUrl}>Donate</a>
-        </li>
-      )}
+      <li>
+        <a
+          href={site.donateUrl || url('/support')}
+          class="inline-block bg-white px-4 py-2 font-medium text-maroon transition-colors hover:bg-stone"
+        >
+          Donate
+        </a>
+      </li>
     </ul>
   </nav>
 </header>

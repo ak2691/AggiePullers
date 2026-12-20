@@ -6,13 +6,12 @@ This file is read automatically by Codex. Claude Code reads it through `CLAUDE.m
 
 Website for the **Aggie Pullers**, Texas A&M's ASABE International Quarter Scale tractor team. Astro 7, TypeScript, Tailwind CSS v4, deployed to GitHub Pages by GitHub Actions on every push to `main`.
 
-Project context: `docs/project-brief.md` (goals, brand, references, open questions). Who owns what: `docs/ROLES.md`.
+Project context: `docs/project-brief.md` (goals, brand, references, open questions). Club facts with sources: `docs/club-facts.md`. Who owns what: `docs/ROLES.md`.
 
 ## Current status
 
-- **The visual design is NOT decided.** Pages are intentionally plain placeholders.
-- Do not introduce fonts, a theme, or a design system unless the user explicitly says the team has decided it.
-- The only decided styling is the brand colors in `src/styles/global.css`.
+- **The design is a draft.** The homepage is the working example, and `docs/design-direction.md` describes it. Other pages are still plain placeholders.
+- Fonts and brand colors are set in `src/styles/global.css`. Do not add other fonts or colors unless the user asks.
 
 ## Design guidance
 
@@ -25,6 +24,7 @@ The design docs are **guidelines, not limits.** Creative ideas are welcome.
   - **Accessible:** respect `prefers-reduced-motion` (Tailwind `motion-safe:` / `motion-reduce:`), and never hide content that only appears after an animation.
   - **Lightweight:** CSS or a small `<script>` in the component. Ask before adding an animation library (hard rule 3).
   - **Reusable:** if an effect could be used on other pages, put it in a shared component or utility and mention it, so the site doesn't end up with five different fade-ins.
+  - **Scroll effect:** add `data-reveal` to section headings and photos. Don't build another one. Leave it off body text and anything at the top of the page.
 - If a creative choice clearly departs from the brief or other pages, propose it and explain why rather than silently changing direction.
 
 ## Hard rules
@@ -38,7 +38,7 @@ The design docs are **guidelines, not limits.** Creative ideas are welcome.
 3. **No new dependencies** (`npm install <pkg>`) without the user's explicit OK.
 4. **Links and assets:** every internal link and every `/public` asset path must go through `url()` from `@/lib/url`. The site is served under a base path on GitHub Pages, so a bare `href="/join"` breaks in production.
 5. **Colors:** use the Tailwind token names (`bg-maroon`, `text-ink`, `bg-stone`, `text-steel`). Never hard-code hex values or arbitrary colors like `bg-[#500000]`.
-6. **Content goes in content files, not page code.** News, projects and seasons go in `src/content/<type>/` (copy the `_template.md`). Sponsors go in `src/data/sponsors.json`, people in `src/data/team.json`, site links in `src/data/site.ts`.
+6. **Content goes in content files, not page code.** Projects and seasons go in `src/content/<type>/` (copy the `_template.md`). Sponsors go in `src/data/sponsors.json`, people in `src/data/team.json`, site links in `src/data/site.ts`.
 7. **Accessibility:** meaningful `alt` text on images, semantic HTML (`<nav>`, `<main>`, headings in order), keyboard-usable controls, visible focus.
 8. **Git safety:** never push to `main`, never force-push, never run `git reset --hard` or delete branches. Work on a feature branch; the human opens the PR.
 9. **Verify before finishing.** Run `npm run build` (includes type and content checks) and `npm run format`, and fix any errors. Then tell the user exactly what to check in the browser.
@@ -51,7 +51,7 @@ The design docs are **guidelines, not limits.** Creative ideas are welcome.
 
 ## Commands
 
-`npm run dev` (local preview, http://localhost:4321) · `npm run build` · `npm run format` · `npm run preview`. Requires Node ≥ 22.23 (`.nvmrc` says 24).
+`npm run dev` (local preview, http://localhost:4321) · `npm run build` · `npm run format` · `npm run preview`. Requires Node 22.23.4 or newer. `.nvmrc` only sets the version GitHub builds with.
 
 ## Key paths
 
@@ -60,7 +60,7 @@ The design docs are **guidelines, not limits.** Creative ideas are welcome.
 | Pages (file = URL)              | `src/pages/`                           |
 | Layout (head, nav, footer)      | `src/layouts/BaseLayout.astro`         |
 | Reusable components             | `src/components/{layout,ui,sections}/` |
-| Markdown content + templates    | `src/content/{news,projects,seasons}/` |
+| Markdown content + templates    | `src/content/{projects,seasons}/`      |
 | Content schemas                 | `src/content.config.ts`                |
 | Site links, nav, sponsors, team | `src/data/`                            |
 | Brand colors                    | `src/styles/global.css`                |

@@ -11,7 +11,7 @@ Built with [Astro](https://docs.astro.build), TypeScript and [Tailwind CSS](http
 
 ## Setup
 
-1. Install [Node.js](https://nodejs.org) **24 LTS** (see `.nvmrc`), [Git](https://git-scm.com) and [VS Code](https://code.visualstudio.com). Accept VS Code's recommended extensions when prompted.
+1. Install [Git](https://git-scm.com), [VS Code](https://code.visualstudio.com) and [Node.js](https://nodejs.org) **22.23.4 or newer**. Check yours with `node -v`; if it is older or missing, install the LTS version. Accept VS Code's recommended extensions when prompted.
 2. Clone and install:
 
    ```bash
@@ -38,23 +38,23 @@ public/images/      photos & logos by subject (team, tractors, engineering, comp
 src/
   components/
     layout/         Navbar, Footer
-    ui/             small reusable pieces: Section, PageHeader, Placeholder
-    sections/       larger page sections (hero, sponsor wall, …) built per feature
-  content/          Markdown: news/, projects/, seasons/ (each has a _template.md)
+    ui/             small reusable pieces: Button, Section, PageHeader, Placeholder
+    sections/       larger page sections (photo carousel, …) built per feature
+  content/          Markdown: projects/, seasons/ (each has a _template.md)
   content.config.ts schemas for all content (build fails on bad data)
   data/             site.ts (nav, links, contact), sponsors.json, team.json
   layouts/          BaseLayout: <head>, SEO, nav, footer
   lib/              helpers: url() for links, content queries
   pages/            one file per route
-  styles/global.css brand colors (fonts TBD): the single source of truth
-docs/               brief, roles, original plan PDF
+  styles/global.css brand colors and fonts: the single source of truth
+docs/               brief, club facts, design direction, roles, original plan PDF
 ```
 
 ## Adding content
 
 No page code needed. The build validates every file against `src/content.config.ts` and names the broken file if a field is missing.
 
-- **News / engineering project / competition season:** copy the `_template.md` in `src/content/news/`, `projects/` or `seasons/`, rename it (the filename becomes the URL) and fill it in. Keep `draft: true` until the facts are verified; drafts only show in `npm run dev`.
+- **Engineering project / competition season:** copy the `_template.md` in `src/content/projects/` or `seasons/`, rename it (the filename becomes the URL) and fill it in. Keep `draft: true` until the facts are verified; drafts only show in `npm run dev`.
 - **Sponsors:** `src/data/sponsors.json`, only confirmed sponsors with logo permission, and no `tier` until tiers are confirmed.
 - **Officers / advisors:** `src/data/team.json`, only people who agreed to be listed.
 - **Donate link, socials, email, interest form:** `src/data/site.ts`. Empty values are hidden.

@@ -30,7 +30,7 @@ Audiences, in the brand sheet's order: sponsors, students, judges, faculty.
 ### What this changes from the PDF
 
 - **Donate / Support is a first-class destination.** The PDF never mentions donations. Add a Support page or combine it with Sponsors ("Support us": donate + sponsor + thank-you wall), and put a Donate button in the nav.
-- **News / Updates is in scope.** The PDF lists news as a future enhancement; goal 3 makes it core. Use a simple Markdown news feed.
+- **No News page at launch.** It needs regular posts. Goal 3 is covered by the Competition page (accomplishments) and Instagram (day-to-day updates).
 - **Stay updated:** social links, plus a newsletter or mailing list signup if the team has one (TBD).
 
 ## 3. Brand (from the team's brand sheet; overrides the PDF)
@@ -53,7 +53,7 @@ TAMU's own guidance (marcomm.tamu.edu brand colors): maroon and white about 60â€
 - The sheet says to follow the A&M brand guide, with handwritten-style fonts on occasion to match the logo.
 - Header weights: Extra-light for minor details, Book for subheadings, Medium/Bold for headings.
 - The sheet shows a condensed display font and a wide geometric primary font, but doesn't name them. **TODO: get exact font names from the Adobe Express file.**
-- The PDF suggests Oswald + Inter + IBM Plex Mono. **Not decided:** pick with the team.
+- The PDF suggests Oswald + Inter + IBM Plex Mono. **Draft:** the homepage uses Anton, Archivo and Permanent Marker.
 
 ### Logo
 
@@ -73,7 +73,7 @@ TAMU's own guidance (marcomm.tamu.edu brand colors): maroon and white about 60â€
 
 ## 4. Visual direction (reference sites)
 
-> **Status: NOT DECIDED.** These are references and one possible direction, to discuss with the team. The site currently has no design applied on purpose.
+> **Status: draft.** These are references only. The homepage shows the draft direction: see [design-direction.md](design-direction.md). Other pages are still plain placeholders.
 
 1. **[TAMU Drillbotics](https://www.tamudrillbotics.com/) (see also [/sponsors](https://www.tamudrillbotics.com/sponsors)): team favorite.**
    - Blueprint grid, crosshair marks, monospace labels (`TIER Â· 01 / 04`), numbered sections.
@@ -90,21 +90,21 @@ TAMU's own guidance (marcomm.tamu.edu brand colors): maroon and white about 60â€
 4. **[TAMU Visual Style](https://marcomm.tamu.edu/creative-platform/visual-style/) (team-recommended):** TAMU's official colors, fonts and photo rules. Use it for proportions and consistency, but the brand sheet says not to copy TAMU.
 5. Brand sheet references: [TAMU Mechanical Engineering](https://engineering.tamu.edu/mechanical/index.html), [Subaru Motorsports](https://www.subaru.com/motorsports.html).
 
-**One possible direction (proposal only):** a Drillbotics-style technical system (grid, mono labels, numbered sections) on maroon, white, `#202020` and stone, broken up by full-bleed, bright, high-contrast action photos (TAMU SAE / Subaru Motorsports energy). It should feel gritty and hard-working, not polished corporate.
+**Current draft:** photo-led and bright, closest to TAMU SAE, on maroon, white, `#202020` and stone. It drops the Drillbotics grid, mono labels and numbered sections. It should still feel gritty and hard-working, not polished corporate. Details are in [design-direction.md](design-direction.md).
 
 ## 5. Proposed site map (draft, needs team sign-off)
 
-| Page        | Purpose                                                                            | Goal      |
-| ----------- | ---------------------------------------------------------------------------------- | --------- |
-| Home        | Photo hero, who we are, highlights, latest news, sponsor strip, Join + Donate CTAs | all       |
-| About       | Mission, history, officers/advisors, subteams                                      | 2, 3      |
-| Engineering | Tractor and subsystems; per-subsystem pages                                        | 2, judges |
-| Competition | ASABE IQS overview, archive by year, results                                       | 3         |
-| News        | Events and accomplishments feed                                                    | 3         |
-| Support     | How to donate, sponsor, stay updated; sponsor thank-you wall                       | 1, 4      |
-| Join        | Value proposition, roles, time commitment, interest form                           | 2         |
+| Page        | Purpose                                                               | Goal      |
+| ----------- | --------------------------------------------------------------------- | --------- |
+| Home        | Photo hero, who we are, highlights, sponsor strip, Join + Donate CTAs | all       |
+| About       | Mission, history, officers/advisors, subteams                         | 2, 3      |
+| Engineering | Tractor and subsystems; per-subsystem pages                           | 2, judges |
+| Competition | ASABE IQS overview, archive by year, results, accomplishments         | 3         |
+| Support     | How to donate, sponsor, stay updated; sponsor thank-you wall          | 1, 4      |
+| Join        | Value proposition, roles, time commitment, interest form              | 2         |
 
 Decided (2026-12-01): Support and Sponsors are **one Support page**: donate, sponsor, stay updated, and the sponsor thank-you wall. The nav links to it as "Support" with a Donate button.
+Decided (2026-12-19): **no News page for now.** Add it later if someone will post regularly.
 
 ## 6. Tech (from the PDF, unchanged)
 

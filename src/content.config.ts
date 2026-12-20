@@ -9,18 +9,6 @@ import { file, glob } from 'astro/loaders';
 
 const image = z.object({ src: z.string(), alt: z.string() });
 
-/** News & updates: src/content/news/*.md */
-const news = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/news' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    summary: z.string(),
-    cover: image.optional(),
-    draft: z.boolean().default(false),
-  }),
-});
-
 /** Engineering subsystem / project pages: src/content/projects/*.md */
 const projects = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/projects' }),
@@ -86,4 +74,4 @@ const team = defineCollection({
   }),
 });
 
-export const collections = { news, projects, seasons, sponsors, team };
+export const collections = { projects, seasons, sponsors, team };

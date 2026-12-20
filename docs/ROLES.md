@@ -9,7 +9,7 @@ These are **guidelines, not strict rules.** The split exists so two people don't
 | Project coordination, deploy, `AGENTS.md` | GitHub settings, `.github/`, `AGENTS.md`                                               | Lead                     |
 | Design system + **Home**                  | `src/styles/global.css`, `src/components/ui/`, `src/pages/index.astro`                 | Dev A                    |
 | **Support** + **Join**                    | `src/pages/support.astro`, `src/pages/join.astro`, `src/data/sponsors.json`, `site.ts` | Dev B                    |
-| **Engineering, Competition, News, About** | `src/pages/…`, `src/content/`, `src/data/team.json`, `public/images/`                  | Dev C                    |
+| **Engineering, Competition, About**       | `src/pages/…`, `src/content/`, `src/data/team.json`, `public/images/`                  | Dev C                    |
 | Nav + Footer                              | `src/components/layout/`                                                               | Lead (or whoever's free) |
 
 The one thing worth keeping: **have one go-to person for the shared design pieces** (`global.css`, `components/ui/`). Anyone can propose changes there, but routing them through one person keeps the site looking consistent.
