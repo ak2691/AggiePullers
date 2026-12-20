@@ -1,6 +1,6 @@
 # Design direction (draft)
 
-> **Status: draft.** The homepage is the working example.
+> **Status: draft.** The homepage is the working example. These are suggestions, not rules, so try things.
 
 ## The idea
 
@@ -12,7 +12,7 @@ Open with one big, dark action photo and a huge headline. Below it, keep the pag
 | ---------------- | ------------------------------------------------------------------------------------------------ |
 | Headlines        | Anton, uppercase, very large                                                                     |
 | Body text        | Archivo, regular and medium                                                                      |
-| Handwritten note | Permanent Marker, slightly tilted, one or two per page at most. Short asides, never key info     |
+| Handwritten note | Permanent Marker, slightly tilted, best for short asides                                         |
 | Colors           | Existing tokens only: maroon, white, ink, stone, steel                                           |
 | Shapes           | Square corners, flat color blocks, no shadows or gradients                                       |
 | Buttons          | One main style: maroon on light, white on dark                                                   |
@@ -41,7 +41,7 @@ A side-view tractor tows three photos in, stops so people can look, then drives 
 
 Section headings and photos fade in once as you reach them: add `data-reveal` to the element. Body text, the top of the page and the carousel stay as they are.
 
-## Avoid
+## Better to skip
 
 - The Drillbotics look: `01 / 02` section labels, typewriter font, blueprint grid lines. It reads as AI-generated.
 - Rounded card grids, glowing effects, and an icon on everything.
@@ -55,4 +55,4 @@ Use the club's own lines first: "Fabricate your future" (their tagline) and "Bri
 
 Other lines on the homepage: "We build the tractor", "In the shop and at the competition", "pulling is only part of it".
 
-Facts and sources are in [club-facts.md](club-facts.md). Don't use a fact that isn't there.
+Facts and sources are in [club-facts.md](club-facts.md).

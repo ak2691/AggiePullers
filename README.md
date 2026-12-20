@@ -4,9 +4,9 @@ Website for the **Texas A&M Aggie Pullers**, the ASABE International Quarter Sca
 
 Built with [Astro](https://docs.astro.build), TypeScript and [Tailwind CSS](https://tailwindcss.com/docs). Hosted on GitHub Pages.
 
-- **AI assistant rules:** [AGENTS.md](AGENTS.md)
+- **Notes for AI assistants:** [AGENTS.md](AGENTS.md)
 - **Project brief:** [docs/project-brief.md](docs/project-brief.md)
-- **Who owns what:** [docs/ROLES.md](docs/ROLES.md)
+- **Who's working on what:** [docs/ROLES.md](docs/ROLES.md)
 - **How we work:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Setup
@@ -55,8 +55,8 @@ docs/               brief, club facts, design direction, roles, original plan PD
 No page code needed. The build validates every file against `src/content.config.ts` and names the broken file if a field is missing.
 
 - **Engineering project / competition season:** copy the `_template.md` in `src/content/projects/` or `seasons/`, rename it (the filename becomes the URL) and fill it in. Keep `draft: true` until the facts are verified; drafts only show in `npm run dev`.
-- **Sponsors:** `src/data/sponsors.json`, only confirmed sponsors with logo permission, and no `tier` until tiers are confirmed.
-- **Officers / advisors:** `src/data/team.json`, only people who agreed to be listed.
+- **Sponsors:** `src/data/sponsors.json`, confirmed sponsors. Leave out `tier` if you're not sure.
+- **Officers / advisors:** `src/data/team.json`, people who are OK with being listed.
 - **Donate link, socials, email, interest form:** `src/data/site.ts`. Empty values are hidden.
 - **Images:** `public/images/<subject>/`, web-sized (≤2400px), descriptive filenames.
 

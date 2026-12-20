@@ -130,13 +130,13 @@ Dynamic-sounding features use third-party services, linked from `src/data/site.t
 
 A server or database would only be needed for member logins, on-site payments, or user-generated content. None of these are goals; if one comes up, prefer a third-party service. **Later option:** if non-technical officers need to post news without Git, add a Git-based CMS (Decap CMS, Pages CMS) after launch. It's still no server.
 
-## 7. Hard rules
+## 7. Keep in mind
 
-- **Never invent** sponsors, tiers, members, results, specs or history. Use clearly labeled placeholders.
-- Only verified sponsor info and approved logos. No sponsor tiers until the team confirms them.
-- No private contact info, sponsor agreements or confidential drawings in the public repo.
-- Confirm members are OK with identifiable photos.
-- Accessibility: contrast, alt text, keyboard navigation, focus states.
+- Don't make up sponsors, members, results, specs or history. Use a placeholder.
+- Check sponsor names, logos and tiers with the team.
+- The repo is public, so leave out private contact info and confidential files.
+- Make sure members are OK with photos of them.
+- Make it usable for everyone: good contrast, alt text, keyboard access.
 
 ## 8. Open items
 
