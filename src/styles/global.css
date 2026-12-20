@@ -1,9 +1,8 @@
 /*
  * Global styles + design tokens.
  *
- * Only the colors below are decided: they come from the team's brand sheet.
- * Fonts, spacing, and the overall look are NOT decided yet. Add them here once the team agrees,
- * so every page picks them up from one place.
+ * Colors come from the team's brand sheet. Fonts are a draft: see docs/design-direction.md.
+ * Change them here so every page picks them up from one place.
  *
  * Tailwind turns each --color-* into utilities: bg-maroon, text-ink, border-stone, …
  */
@@ -16,16 +15,33 @@
   --color-ink: #202020; /* "Dark Grey" */
   --color-stone: #d6d3c4; /* brand sheet background */
   --color-steel: #707070; /* secondary text */
+  --color-orange: #e8501f; /* only for the tractor drawing, matches the real one */
 
-  /* Fonts: TODO, decide with the team (brand sheet fonts still need names) */
+  /* Fonts (draft), loaded in BaseLayout.astro */
+  --font-sans: Archivo, sans-serif;
+  --font-display: Anton, Impact, sans-serif; /* headlines, uppercase */
+  --font-marker: 'Permanent Marker', cursive; /* short handwritten notes */
 }
 
 @layer components {
+  /* Scroll effect: see the script in BaseLayout.astro. */
+  [data-reveal] {
+    transition:
+      opacity 0.5s ease-out,
+      translate 0.5s ease-out;
+  }
+  @media screen {
+    .reveal-waiting {
+      opacity: 0;
+      translate: 0 1.5rem;
+      transition: none;
+    }
+  }
   /* Shared page width so content lines up across pages. */
   .container-site {
     @apply mx-auto w-full max-w-6xl px-5;
   }
-  /* Basic readable styling for Markdown pages (news, projects, seasons). */
+  /* Basic readable styling for Markdown pages (projects, seasons). */
   .prose-site {
     @apply space-y-4 leading-relaxed;
   }

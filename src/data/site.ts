@@ -8,7 +8,8 @@ export const site = {
   description:
     'Texas A&M Aggie Pullers: students designing, building, and competing with quarter-scale tractors in the ASABE International Quarter Scale Tractor Student Design Competition.',
   affiliation: 'Texas A&M University · ASABE International Quarter Scale Tractor Competition',
-  email: '', // TODO: team contact email
+  email: 'aggiepullers@gmail.com',
+  meetings: 'Tuesday and Thursday, 6–8 pm, AEPM 203',
   donateUrl: '', // TODO: donation link (university giving page?)
   joinFormUrl: '', // TODO: interest form link
   newsletterUrl: '', // TODO: mailing list signup, if any
@@ -18,15 +19,13 @@ export const nav = [
   { label: 'About', href: '/about' },
   { label: 'Engineering', href: '/engineering' },
   { label: 'Competition', href: '/competition' },
-  { label: 'News', href: '/news' },
-  { label: 'Support', href: '/support' },
   { label: 'Join', href: '/join' },
 ] as const;
 
-/** TODO: fill in confirmed social accounts; empty entries are hidden. */
+/** Empty entries are hidden. */
 export const socials: { label: string; href: string }[] = [
-  { label: 'Instagram', href: '' },
-  { label: 'LinkedIn', href: '' },
-  { label: 'Facebook', href: '' },
+  { label: 'Instagram', href: 'https://www.instagram.com/aggie_pullers/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/groups/14275955/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/AggiePullers/' },
   { label: 'YouTube', href: '' },
 ];

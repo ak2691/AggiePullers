@@ -1,0 +1,19 @@
+---
+/** Link styled as a button. Use "light" on maroon, dark or photo backgrounds. */
+interface Props {
+  href: string;
+  variant?: 'primary' | 'light';
+}
+const { href, variant = 'primary' } = Astro.props;
+const colors = {
+  primary: 'bg-maroon text-white hover:bg-ink',
+  light: 'bg-white text-maroon hover:bg-stone',
+};
+---
+
+<a
+  href={href}
+  class:list={['inline-block px-6 py-3 font-medium transition-colors', colors[variant]]}
+>
+  <slot />
+</a>

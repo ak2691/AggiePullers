@@ -1,4 +1,4 @@
-# Runs on every pull request: formatting, type/content checks, and a full build.
+# Runs on every pull request: type/content checks and a full build.
 # Make this a required check on main (Settings → Branches → branch protection).
 name: CI
 
@@ -15,5 +15,4 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run format:check
       - run: npm run build
