@@ -1,18 +1,243 @@
 ---
-/**
- * SUPPORT: placeholder. One page for donors + sponsors + stay updated (team decision 2026-12-01).
- * Content ideas: how to donate · sponsorship info · socials/newsletter · sponsor thank-you list
- * Design NOT decided yet. Don't show sponsor tiers until the team confirms them.
- */
+/** Support: giving, sponsorship, updates, and a thank-you wall. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/ui/PageHeader.astro';
-import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
 import Placeholder from '@/components/ui/Placeholder.astro';
+import { socials } from '@/data/site';
+import { url } from '@/lib/url';
+
+const sponsorLevels = [
+  {
+    name: 'Howdy',
+    amount: '$50',
+    benefits: 'A hat and patch, a shop tour, and invitations to tailgates and vendor showcases.',
+  },
+  {
+    name: '12th Man',
+    amount: '$250',
+    benefits:
+      'A small 2–4 in. logo on the tractor, banner, and presentations; a one-page post and story.',
+  },
+  {
+    name: "Ol' Sarge",
+    amount: '$500',
+    benefits:
+      'A larger 6–8 in. logo, a multi-page post and story, and a signed, framed team photo.',
+  },
+  {
+    name: 'Reveille',
+    amount: '$1,000+',
+    benefits: 'The largest 8–10 in. logo and access to the team resume book.',
+  },
+];
+
+const goalItems = [
+  { name: 'Tractor', amount: '$20,000' },
+  { name: 'Travel', amount: '$6,500' },
+  { name: 'Uniforms and gear', amount: '$1,500' },
+  { name: 'Workshops and meetings', amount: '$1,000' },
+  { name: 'Pit equipment', amount: '$1,000' },
+  { name: 'Registration', amount: '$750' },
+];
+
+const sponsorshipForm =
+  'https://ugc.production.linktr.ee/33fd0a4e-943d-4836-9886-650ac61e8f27_Aggie-Pullers-Sponsorship-Form.pdf';
 ---
 
-<BaseLayout title="Support">
-  <PageHeader title="Support" />
-  <Section>
-    <Placeholder>Page design not decided yet</Placeholder>
-  </Section>
+<BaseLayout
+  title="Support"
+  description="Donate, sponsor, and follow the Aggie Pullers as students design and build a quarter-scale tractor."
+>
+  <section class="relative flex min-h-[85svh] items-end bg-ink text-white">
+    <img
+      src={url('/images/team/team-with-tractor.webp')}
+      alt="Aggie Pullers posing with their quarter-scale tractor"
+      width="1600"
+      height="1200"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover object-center"
+    />
+    <div class="absolute inset-0 bg-ink/55"></div>
+    <div class="container-site relative py-14 md:py-14">
+      <p class="-rotate-2 font-marker text-xl md:text-2xl">
+        every contribution helps build the next one
+      </p>
+      <h1 class="mt-3 max-w-4xl font-display text-6xl leading-none uppercase sm:text-8xl lg:text-9xl">
+        Support <br />
+        the pull
+      </h1>
+      <p class="mt-5 mb-7 max-w-xl text-lg">
+        Help students design, build, and take a custom quarter-scale tractor to competition.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <Button href="#donate" variant="light">
+          Donate
+        </Button>
+        <Button href="#sponsor" variant="light">
+          Sponsor the team
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <section id="donate" class="container-site grid gap-10 py-16 md:grid-cols-2 md:py-24">
+    <div>
+      <p class="-rotate-1 font-marker text-xl text-maroon">every dollar has a job</p>
+      <h2 data-reveal class="mt-2 font-display text-5xl uppercase md:text-6xl">
+        Help fund the build
+      </h2>
+      <p class="mt-5 text-lg">
+        The team's 2027 fundraising goal is <strong>$30,750</strong>, for the tractor, competition
+        travel, and the equipment that supports both.
+      </p>
+      <p class="mt-4">
+        The sponsorship form includes instructions for giving by check and says donations are
+        tax-deductible through Texas A&amp;M to the extent allowed by law.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <Button href={sponsorshipForm} variant="primary">
+          Check giving instructions
+        </Button>
+        <a
+          class="inline-block border border-ink px-6 py-3 font-medium transition-colors hover:bg-ink hover:text-white"
+          href="https://sofctamu.estore.flywire.com/products?storeCatalog=23385"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Visit the club store
+        </a>
+      </div>
+      <p class="mt-4 text-sm text-steel">
+        The store's Donations item showed “Out of Stock” on December 19, 2026. Please confirm it is
+        available before making an online gift.
+      </p>
+    </div>
+
+    <div class="bg-stone p-6 md:p-8">
+      <h3 class="font-display text-3xl uppercase">2027 goal · $30,750</h3>
+      <ul class="mt-5">
+        {goalItems.map((item) => (
+          <li class="flex justify-between gap-4 border-t border-ink/30 py-3">
+            <span>{item.name}</span>
+            <strong class="shrink-0">{item.amount}</strong>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="sponsor" class="bg-maroon text-white">
+    <div class="container-site py-16 md:py-24">
+      <div class="grid items-end gap-6 md:grid-cols-2">
+        <div>
+          <p class="-rotate-1 font-marker text-xl">put your name on what students build</p>
+          <h2 data-reveal class="mt-2 font-display text-5xl uppercase md:text-6xl">
+            Sponsor Aggie Pullers
+          </h2>
+        </div>
+        <p class="text-lg">
+          Sponsorships start at $50. Each level includes the benefits of the levels below it. To be
+          included on merchandise, the sponsorship deadline is January 31, 2027.
+        </p>
+      </div>
+
+      <ul class="mt-10">
+        {sponsorLevels.map((level) => (
+          <li class="grid gap-2 border-t border-white/40 py-5 sm:grid-cols-[minmax(10rem,1fr)_2fr] sm:gap-8">
+            <div class="flex items-baseline justify-between gap-4 sm:block">
+              <h3 class="font-display text-3xl uppercase">{level.name}</h3>
+              <p class="text-xl font-medium">{level.amount}</p>
+            </div>
+            <p class="text-white/90">{level.benefits}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <Button href={sponsorshipForm} variant="light">
+          Open the sponsorship form
+        </Button>
+        <a class="font-medium underline underline-offset-4" href="mailto:aggiepullers@gmail.com">
+          Ask about sponsoring
+        </a>
+      </div>
+      <p class="mt-4 text-sm text-white/80">
+        Please use the form for current sponsorship instructions and terms.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-site grid gap-10 py-16 md:grid-cols-2 md:py-24">
+    <div>
+      <p class="-rotate-1 font-marker text-xl text-maroon">follow the work in progress</p>
+      <h2 data-reveal class="mt-2 font-display text-5xl uppercase md:text-6xl">
+        Stay in the loop
+      </h2>
+      <p class="mt-5 text-lg">
+        See shop work, team updates, and competition news on our social channels.
+      </p>
+      <p class="mt-4">
+        Questions about giving or sponsorship? Email{' '}
+        <a
+          class="font-medium text-maroon underline underline-offset-4"
+          href="mailto:aggiepullers@gmail.com"
+        >
+          aggiepullers@gmail.com
+        </a>
+        .
+      </p>
+      <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+        {socials
+          .filter(({ href }) => href)
+          .map(({ label, href }) => (
+            <li>
+              <a
+                class="font-medium text-maroon underline underline-offset-4"
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        <li>
+          <a
+            class="font-medium text-maroon underline underline-offset-4"
+            href="https://linktr.ee/aggie_pullers"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Linktree
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="bg-stone p-6 md:p-8">
+      <h3 class="font-display text-3xl uppercase">Get team emails</h3>
+      <p class="mt-3">A mailing list or newsletter signup can go here when one is available.</p>
+      <div class="mt-5">
+        <Placeholder>Newsletter signup link, if the team launches one</Placeholder>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ink text-white">
+    <div class="container-site grid gap-10 py-16 md:grid-cols-[1fr_1.2fr] md:items-center md:py-24">
+      <div>
+        <p class="-rotate-1 font-marker text-xl">built with a little help from our friends</p>
+        <h2 data-reveal class="mt-2 font-display text-5xl uppercase md:text-6xl">
+          Thank you, sponsors
+        </h2>
+      </div>
+      <div class="bg-white p-6 text-ink md:p-8">
+        <p class="mb-5 text-lg">
+          Our sponsors help make the work in the shop and the trip to competition possible.
+        </p>
+        <Placeholder>
+          Current sponsor names and approved logos are awaiting team confirmation.
+        </Placeholder>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
