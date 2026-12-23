@@ -1,11 +1,15 @@
 ---
 /** HOME. Facts come from docs/club-facts.md, the look from docs/design-direction.md. */
+import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PhotoTrain from '@/components/sections/PhotoTrain.astro';
 import Button from '@/components/ui/Button.astro';
-import Placeholder from '@/components/ui/Placeholder.astro';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
+
+const sponsors = (await getCollection('sponsors')).map(({ data }) => data);
+const logoSponsors = sponsors.filter(({ logo }) => logo);
+const namedSponsors = sponsors.filter(({ logo }) => !logo);
 
 const wide = { width: 960, height: 540 };
 const standard = { width: 720, height: 540 };
@@ -160,12 +164,12 @@ const judged = [
   </section>
 
   <section class="bg-maroon text-white">
-    <div class="container-site grid items-center gap-10 py-16 md:grid-cols-2">
+    <div class="container-site grid items-center gap-6 py-16 md:grid-cols-2 md:gap-10">
+      <h2 data-reveal class="font-display text-5xl uppercase">
+        Help build the next one
+      </h2>
       <div>
-        <h2 data-reveal class="font-display text-5xl uppercase">
-          Help build the next one
-        </h2>
-        <p class="mt-5 mb-7 text-lg">
+        <p class="mb-7 text-lg">
           Sponsors and donors help pay for the tractor, the trip and the gear. Sponsorships start at
           $50.
         </p>
@@ -173,10 +177,36 @@ const judged = [
           Support the team
         </Button>
       </div>
-      <div class="bg-white p-6 text-ink">
-        <h3 class="mb-4 text-xl font-medium">Our sponsors</h3>
-        <Placeholder>Sponsor logos, once we have the current list</Placeholder>
+    </div>
+  </section>
+
+  <section aria-labelledby="sponsors-heading" class="bg-white">
+    <div class="container-site py-12 md:py-16">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 id="sponsors-heading" class="font-display text-4xl uppercase">
+          Our sponsors
+        </h2>
+        <a class="font-medium text-maroon underline underline-offset-4" href={url('/support')}>
+          See all sponsors
+        </a>
       </div>
+      <ul class="mt-10 grid grid-cols-2 items-center gap-x-8 gap-y-10 md:grid-cols-4 md:gap-x-12">
+        {logoSponsors.map(({ name, logo }) => (
+          <li>
+            <img
+              src={url(logo!)}
+              alt={name}
+              loading="lazy"
+              class="mx-auto max-h-32 w-full object-contain"
+            />
+          </li>
+        ))}
+      </ul>
+      <ul class="mt-10 flex flex-wrap justify-center gap-x-12 gap-y-3 text-center text-2xl font-medium">
+        {namedSponsors.map(({ name }) => (
+          <li>{name}</li>
+        ))}
+      </ul>
     </div>
   </section>
 </BaseLayout>

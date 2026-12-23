@@ -48,13 +48,13 @@ const seasons = defineCollection({
   }),
 });
 
-/** Sponsors: src/data/sponsors.json. Only confirmed sponsors with logo permission. */
+/** Sponsors: src/data/sponsors.json. Only confirmed sponsors. Those without a logo show as text. */
 const sponsors = defineCollection({
   loader: file('./src/data/sponsors.json'),
   schema: z.object({
     id: z.string(),
     name: z.string(),
-    logo: z.string(), // path under /public, e.g. /images/sponsors/acme.svg
+    logo: z.string().optional(), // path under /public, e.g. /images/sponsors/acme.svg
     url: z.url().optional(),
     tier: z.string().optional(), // only once tiers are confirmed
   }),

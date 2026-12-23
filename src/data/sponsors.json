@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "id": "baen",
+    "name": "Texas A&M Department of Biological and Agricultural Engineering",
+    "logo": "/images/sponsors/baen.svg"
+  },
+  {
+    "id": "coastal-bend",
+    "name": "Coastal Bend Community Foundation",
+    "logo": "/images/sponsors/coastal-bend-community-foundation.webp"
+  },
+  { "id": "sendcutsend", "name": "SendCutSend", "logo": "/images/sponsors/sendcutsend.svg" },
+  { "id": "ryse", "name": "RYSE", "logo": "/images/sponsors/ryse.webp" },
+  { "id": "anderson-family", "name": "Anderson Family" },
+  { "id": "dreibelbis-family", "name": "Dreibelbis Family" },
+  { "id": "mcclaren-family", "name": "McClaren Family" }
+]
